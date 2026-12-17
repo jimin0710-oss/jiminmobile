@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>악보나라 | 로그인</title><style>
+:root{--ink:#39394d;--muted:#858397;--line:#eeeaf5;--bg:#fbfaff;--white:#fff;--lav:#ece7ff;--purple:#8878d4;--purple-dark:#7666c3;--pink:#ffe8f0;--mint:#e2f6ed;--yellow:#fff3d5;--shadow:0 12px 34px rgba(89,75,132,.075)}
+*{box-sizing:border-box}html{min-height:100%;}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR",Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.header{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px;color:#39394d;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:27px;font-size:14px;font-weight:700;color:#66657b}
+.nav a:hover{color:var(--purple)}
+.header-right{display:flex;align-items:center;gap:9px;font-size:12px;color:#77768a;white-space:nowrap}
+.header-right a{padding:8px 11px;border:1px solid var(--line);border-radius:20px}
+.header-right .join{background:var(--purple);color:#fff;border-color:var(--purple)}
+.page{min-height:calc(100vh - 72px);padding:62px 0 75px;background:linear-gradient(180deg,#f1edff 0,#fbfaff 300px)}
+.login-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,470px);gap:55px;align-items:center;max-width:990px;margin:0 auto}
+.intro{padding:30px 15px}
+.pill{display:inline-block;background:#fff;border:1px solid #fff;border-radius:25px;padding:6px 13px;color:#8b7bd2;font-size:11px;font-weight:850;letter-spacing:1.5px}
+.intro h1{font-size:39px;line-height:1.3;letter-spacing:-2px;margin:20px 0 13px}
+.intro p{font-size:14px;color:#77768d;margin:0;line-height:1.9}
+.intro-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}
+.intro-tags span{background:#ffffffb8;border:1px solid #e9e4f5;border-radius:22px;padding:7px 12px;color:#77718f;font-size:11px}
+.card{background:#fff;border:1px solid var(--line);border-radius:21px;padding:39px 38px;box-shadow:var(--shadow)}
+.title{text-align:center;font-size:26px;letter-spacing:-1px;margin:0 0 30px;font-weight:850}
+.field{display:block;margin-bottom:21px}.field-label{display:block;font-size:14px;font-weight:750;margin-bottom:8px}
+.input-wrap{position:relative}
+.field input{width:100%;height:52px;border:1px solid #e7e3ef;border-radius:10px;padding:0 15px;background:#fdfcff;color:var(--ink);font-size:14px;outline:0;transition:.15s}
+.field input::placeholder{color:#aaa8b8}.field input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8878d41c;background:#fff}
+.password-input{padding-right:60px!important}.show-password{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:#f2efff;color:#8073bc;border-radius:7px;padding:5px 9px;font-size:11px}
+.options{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:1px 0 21px;font-size:12px;color:#77768d}
+.check{display:flex;align-items:center;gap:8px;cursor:pointer}.check input{width:16px;height:16px;margin:0;accent-color:var(--purple)}
+.text-link:hover{color:var(--purple);text-decoration:underline}
+.login-btn{width:100%;height:54px;border:0;border-radius:10px;background:var(--purple);color:#fff;font-size:16px;font-weight:850;transition:.15s}
+.login-btn:hover{background:var(--purple-dark)}button:focus-visible,a:focus-visible{outline:3px solid #c8bfff;outline-offset:3px}
+.help-links{display:flex;justify-content:center;gap:15px;align-items:center;margin:26px 0 35px;font-size:13px;color:#66657b}.divider{color:#d5d0e2}
+.signup{background:#faf9ff;border:1px solid #f0edf8;border-radius:13px;padding:17px 12px;text-align:center;color:#858397;font-size:12px}
+.signup p{margin:0 0 12px}.signup-btn{display:inline-flex;align-items:center;justify-content:center;min-width:118px;height:37px;border:1px solid #dcd5f5;border-radius:8px;background:#fff;color:#7d70bc;font-size:12px;font-weight:750}
+.notice{display:none;margin:12px 0 0;padding:10px 12px;background:#fff0f3;color:#a84e70;border-radius:9px;font-size:12px;line-height:1.6}.notice.show{display:block}
+.footer{background:#fff;border-top:1px solid var(--line);padding:22px 0 27px;color:#9290a0;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){.nav{gap:14px}.nav a:nth-child(4){display:none}.login-layout{grid-template-columns:1fr;max-width:490px}.intro{display:none}.page{padding:48px 0 65px}.card{padding:36px 30px}}
+@media(max-width:570px){.wrap{width:calc(100% - 28px)}.header{height:62px}.logo{font-size:21px}.nav{display:none}.header-right{font-size:11px}.header-right a{padding:7px 10px}.page{min-height:calc(100vh - 62px);padding:38px 0 50px;background:linear-gradient(180deg,#f1edff 0,#fbfaff 230px)}.login-layout{width:100%;padding:0}.card{padding:30px 22px;border-radius:18px}.title{font-size:24px;margin-bottom:27px}.field{margin-bottom:18px}.field-label{font-size:13px}.field input{height:51px;font-size:14px}.options{font-size:11px}.login-btn{height:52px;font-size:15px}.help-links{margin:24px 0 29px;font-size:12px;gap:12px}.signup{font-size:11px;padding:15px 10px}.signup-btn{height:36px}.footer{font-size:10px}.footer-inner{justify-content:center;text-align:center}}
+</style><style>
+/* ===== Mobile reconstruction (max 480px, 1-column, bottom tab bar) ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{max-width:480px;margin:0 auto;font-size:15px;line-height:1.6;padding-bottom:calc(86px + env(safe-area-inset-bottom));overflow-x:hidden;box-shadow:0 0 40px rgba(89,75,132,.12)}
+.wrap{width:calc(100% - 32px)!important;max-width:448px!important;margin-left:auto!important;margin-right:auto!important}
+img,video{max-width:100%;height:auto}
+h1{font-size:clamp(27px,7.5vw,34px)!important;line-height:1.25!important}
+h2{font-size:22px!important;line-height:1.35!important}
+p{font-size:15px}
+button,input,select,textarea{font-size:16px}
+button{min-height:44px}
+input{min-height:48px}
+/* simplified header: logo + login only */
+.header,.topbar{height:58px!important;position:sticky;top:0;z-index:45;background:#fff}
+.header-inner,.nav{gap:12px!important}
+.header .nav,.navlinks{display:none!important}
+.logo{font-size:21px!important;white-space:nowrap}
+.header-right a,.nav-right a,.nav-right button{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px}
+section{padding-top:36px!important;padding-bottom:36px!important}
+.hero{padding:42px 0 38px!important}
+.search,.searchbox{max-width:100%!important}
+.search input,.searchbox input{min-width:0;flex:1}
+.search button,.searchbox button{min-height:48px;flex:none}
+.search-tags a,.popular a,.popular button{display:inline-flex;align-items:center;min-height:44px}
+/* 1-column stacking */
+.quick-menu,.score-grid,.latest-list,.quick-grid,.faq-layout,.login-layout,.layout,.sidebar{grid-template-columns:1fr!important}
+.genre-list{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+.genre-list a,.genre-list button{min-height:52px;display:flex;align-items:center;justify-content:center}
+.quick-card{min-height:0!important}
+.cover{height:180px!important}
+.promo-box,.contact-box{flex-direction:column!important;align-items:stretch!important;padding:26px 22px!important;gap:18px}
+.promo-box a,.promo-box button,.contact-actions a,.contact-actions button{display:flex;align-items:center;justify-content:center;min-height:50px;width:100%}
+.contact-actions{flex-direction:column}
+.section-head{flex-wrap:wrap;gap:8px!important}
+.footer-inner{flex-direction:column!important;gap:14px!important}
+.footer-links{flex-wrap:wrap;gap:6px 16px!important}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+/* customer center */
+.categories{display:flex!important;overflow-x:auto;gap:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.categories button,.categories a{flex:none;min-height:44px;white-space:nowrap}
+.faq-question{min-height:56px}
+/* login */
+.login-layout{gap:26px!important}
+.intro{text-align:center}
+.intro-tags{justify-content:center}
+.card{width:100%}
+.help-links{flex-wrap:wrap}
+.help-links a{display:inline-flex;align-items:center;min-height:44px}
+.options label,.options a{min-height:44px;display:inline-flex;align-items:center}
+/* community */
+.notice{align-items:flex-start!important;flex-wrap:wrap}
+.board-tools{flex-direction:column!important;align-items:stretch!important}
+.tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.tabs button{flex:none;min-height:44px;white-space:nowrap}
+.post-meta{flex-wrap:wrap;row-gap:4px}
+.write{min-height:48px}
+/* modals above tab bar */
+.modal-bg,.modal-backdrop{z-index:60!important;padding:16px!important}
+.modal,.modal-card{width:100%!important;max-width:448px!important;max-height:calc(100dvh - 40px);overflow-y:auto}
+/* bottom tab bar */
+.mobile-tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid #eeeaf5;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(89,75,132,.08)}
+.mobile-tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:14px;color:#8a89a0;font-size:12px;font-weight:700;text-decoration:none}
+.mobile-tabbar a svg{width:22px;height:22px}
+.mobile-tabbar a.active{color:#7466b8;background:#f0ecff}
+</style>
+</head>
+<body>
+<header class="header"><div class="wrap header-inner">
+<a class="logo" href="index.html">악보나라</a>
+<nav class="nav"><a href="akbonara_main_pastel.html#genres">장르별 악보</a><a href="akbonara_main_pastel.html#popular">인기 악보</a><a href="akbonara_main_pastel.html#latest">최신 악보</a><a href="https://www.akbonara.co.kr/faq" target="_blank" rel="noopener">고객센터</a></nav>
+<div class="header-right"><a href="index.html">메인으로</a><a href="#" class="join" data-demo="회원가입">회원가입</a></div>
+</div></header>
+<main class="page"><div class="wrap login-layout">
+<section class="intro"><span class="pill">SHEET MUSIC · AKBONARA</span><h1>나만의 연주를<br>시작해 보세요.</h1><p>로그인하고 원하는 악보를 찾아보세요.<br>악보나라에서 다양한 음악을 만나볼 수 있어요.</p><div class="intro-tags"><span>🎹 피아노</span><span>🎸 기타</span><span>🎤 보컬</span><span>🎼 앙상블</span></div></section>
+<section class="card" aria-labelledby="loginTitle"><h1 class="title" id="loginTitle">로그인</h1>
+<form id="loginForm" novalidate>
+<label class="field"><span class="field-label">아이디</span><input id="userId" name="username" type="text" placeholder="아이디를 입력해 주세요." autocomplete="username" autocapitalize="none" required></label>
+<label class="field"><span class="field-label">비밀번호</span><span class="input-wrap"><input class="password-input" id="password" name="password" type="password" placeholder="비밀번호를 입력해 주세요." autocomplete="current-password" required><button class="show-password" id="togglePassword" type="button" aria-label="비밀번호 표시">보기</button></span></label>
+<div class="options"><label class="check"><input id="remember" type="checkbox"><span>아이디 저장</span></label><a class="text-link" href="#" data-demo="자동 로그인">자동 로그인</a></div>
+<button class="login-btn" type="submit">로그인</button><div class="notice" id="notice" role="status" aria-live="polite"></div>
+</form>
+<nav class="help-links" aria-label="계정 찾기"><a class="text-link" href="#" data-demo="아이디 찾기">아이디 찾기</a><span class="divider">|</span><a class="text-link" href="#" data-demo="비밀번호 찾기">비밀번호 찾기</a></nav>
+<div class="signup"><p>회원가입 후 다양한 서비스를 이용해 보세요!</p><a class="signup-btn" href="#" data-demo="회원가입">회원가입</a></div>
+</section></div></main>
+<footer class="footer"><div class="wrap footer-inner"><span><strong>악보나라</strong> · 악보 검색부터 주문제작까지, 음악을 위한 공간</span><span>본 페이지는 디자인 시안입니다.</span></div></footer>
+<script>
+const form=document.querySelector('#loginForm'),idInput=document.querySelector('#userId'),pwInput=document.querySelector('#password'),notice=document.querySelector('#notice'),remember=document.querySelector('#remember');
+const saved=localStorage.getItem('akbonara_saved_id');if(saved){idInput.value=saved;remember.checked=true}
+document.querySelector('#togglePassword').addEventListener('click',()=>{const show=pwInput.type==='password';pwInput.type=show?'text':'password';document.querySelector('#togglePassword').textContent=show?'숨기기':'보기';});
+form.addEventListener('submit',e=>{e.preventDefault();notice.classList.remove('show');if(!idInput.value.trim()){notice.textContent='아이디를 입력해 주세요.';notice.classList.add('show');idInput.focus();return}if(!pwInput.value){notice.textContent='비밀번호를 입력해 주세요.';notice.classList.add('show');pwInput.focus();return}if(remember.checked)localStorage.setItem('akbonara_saved_id',idInput.value.trim());else localStorage.removeItem('akbonara_saved_id');notice.textContent='로그인 화면 시안입니다. 실제 계정 인증은 서버 연결 후 이용할 수 있습니다.';notice.classList.add('show');});
+document.querySelectorAll('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();notice.textContent=a.dataset.demo+' 기능은 실제 회원 시스템 연결이 필요합니다.';notice.classList.add('show');}));
+</script><nav class="mobile-tabbar" aria-label="모바일 메뉴"><a href="index.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>홈</span></a><a href="community.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg><span>커뮤니티</span></a><a href="customer-center.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg><span>고객센터</span></a><a href="login.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>로그인</span></a></nav>
+</body></html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>악보나라 | 커뮤니티</title>
+<style>
+:root{--ink:#39394d;--muted:#77788e;--line:#eeeaf5;--bg:#fbfaff;--lav:#e9e3ff;--lav-deep:#8977d8;--pink:#ffe6ef;--pink-deep:#d982a3;--mint:#dff5ed;--mint-deep:#5caa91;--yellow:#fff2cc;--blue:#e3efff;--white:#fff;--shadow:0 14px 40px rgba(89,75,132,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR",Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:22px;font-weight:900;letter-spacing:-1.3px;color:#5e568c}.logo span{color:#d889a8}.navlinks{display:flex;gap:26px;color:#66667c;font-size:14px;font-weight:650}.navlinks a:hover{color:var(--lav-deep)}
+.nav-right{display:flex;align-items:center;gap:10px}.login{border:1px solid #e8e1f7;background:#fff;color:#7466b8;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:750}
+.hero{padding:57px 0 44px;background:linear-gradient(120deg,#f0ecff 0%,#fff0f5 55%,#effaf6 100%);position:relative;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;opacity:.55;pointer-events:none}.hero:before{width:230px;height:230px;background:#fff;right:7%;top:-100px}.hero:after{width:150px;height:150px;background:#fff2cc;left:-55px;bottom:-75px}.hero-inner{position:relative;z-index:1;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#ffffffb8;border:1px solid #fff;border-radius:30px;padding:7px 14px;color:#8175b5;font-size:12px;font-weight:800;letter-spacing:1.5px}.hero h1{font-size:clamp(31px,5vw,45px);letter-spacing:-2px;line-height:1.2;margin:17px 0 10px}.hero p{margin:0;color:#77768d;font-size:15px}.searchbox{max-width:650px;margin:26px auto 0;background:#fff;padding:8px;border-radius:17px;display:flex;box-shadow:0 12px 35px rgba(104,91,151,.13);border:1px solid #f0edf8}.searchbox input{flex:1;min-width:0;border:0;outline:0;padding:12px 15px;color:var(--ink);background:transparent}.searchbox button,.primary{border:0;border-radius:12px;padding:11px 21px;background:#8878d4;color:#fff;font-weight:750}.popular{margin-top:13px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;color:#77768d;font-size:12px}.popular button{border:1px solid #e9e4f5;background:#ffffffa8;color:#77718f;border-radius:20px;padding:5px 11px}
+main{padding:38px 0 65px}.notice{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 18px;box-shadow:var(--shadow);margin-bottom:28px}.notice-icon{width:39px;height:39px;display:grid;place-items:center;background:var(--yellow);border-radius:12px;font-size:19px;flex:none}.notice strong{font-size:13px}.notice p{font-size:12px;color:var(--muted);margin:2px 0 0}.notice a{margin-left:auto;color:#796ac0;font-size:12px;font-weight:750;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:25px;align-items:start}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.kicker{font-size:11px;letter-spacing:1.7px;color:#9b8bd2;font-weight:850}h2{font-size:24px;letter-spacing:-1px;margin:5px 0 0}.sub{font-size:13px;color:var(--muted);margin:6px 0 0}.write{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:12px;padding:11px 16px;background:#8272cf;color:#fff;font-size:13px;font-weight:800;box-shadow:0 7px 18px #8977d833}
+.board{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.board-tools{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.tabs{display:flex;gap:6px;overflow:auto}.tab{border:0;background:transparent;color:#858397;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;white-space:nowrap}.tab.active,.tab:hover{background:#ece8ff;color:#6f60b6}.sort{border:1px solid var(--line);border-radius:9px;background:#fff;color:#77768d;padding:7px 9px;font-size:11px}
+.post{padding:18px 20px;border-bottom:1px solid var(--line);transition:.18s}.post:last-child{border-bottom:0}.post:hover{background:#fdfcff}.post-top{display:flex;align-items:center;gap:8px;margin-bottom:7px}.badge{font-size:10px;font-weight:800;padding:4px 8px;border-radius:7px;background:#f0edff;color:#8d7bc9}.badge.pink{background:#fff0f5;color:#c77b99}.badge.mint{background:#eaf8f2;color:#589b83}.badge.yellow{background:#fff6dc;color:#b28a3c}.post-title{font-size:15px;font-weight:800;letter-spacing:-.3px;margin:0 0 5px}.post-desc{font-size:12px;color:#858397;margin:0 0 11px;line-height:1.65}.post-meta{display:flex;align-items:center;gap:12px;color:#9997a7;font-size:11px}.post-meta .author{color:#77768d;font-weight:700}.post-meta .stats{margin-left:auto;display:flex;gap:10px}.post-meta button{border:0;background:transparent;color:inherit;padding:0;font-size:11px}.post-meta button.liked{color:#d982a3}.empty{display:none;text-align:center;padding:45px 15px;color:#89879a;font-size:13px}
+.side-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}.side-title{font-size:15px;font-weight:850;margin:0 0 13px}.rank-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}.rank-list li{display:flex;gap:10px;align-items:flex-start;font-size:12px}.rank-num{width:21px;height:21px;display:grid;place-items:center;border-radius:7px;background:#f0ecff;color:#7868c2;font-weight:850;flex:none}.rank-list a{font-weight:700;line-height:1.45}.rank-list small{display:block;color:#9997a7;font-size:10px;margin-top:3px}.side-banner{background:linear-gradient(130deg,#eae5ff,#ffedf3 65%,#e7f7f0);border-radius:17px;padding:19px}.side-banner strong{font-size:14px}.side-banner p{font-size:11px;color:#77768d;margin:5px 0 12px}.side-banner a{display:inline-block;background:#fff;color:#7466b8;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:800}
+footer{background:#fff;border-top:1px solid var(--line);padding:25px 0;color:#9290a0;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-links{display:flex;gap:18px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#29243d66;z-index:10;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(560px,100%);background:#fff;border-radius:20px;padding:25px;box-shadow:0 25px 70px #30264b33}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modal h3{margin:0;font-size:20px}.close{border:0;background:#f4f1fb;border-radius:9px;width:32px;height:32px;color:#777}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:750;color:#69677d}.field input,.field select,.field textarea{width:100%;border:1px solid #e9e5f1;border-radius:10px;padding:11px 12px;outline:none;color:var(--ink);background:#fff;font-size:13px}.field textarea{min-height:125px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#b8a9ed}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.cancel{border:1px solid var(--line);background:#fff;color:#777;padding:10px 15px;border-radius:10px;font-size:12px;font-weight:750}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#45435a;color:#fff;padding:11px 17px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side-card,.side-banner{margin:0}.navlinks{gap:15px}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.topbar{height:58px}.navlinks{gap:11px;font-size:11px}.navlinks a:nth-child(2){display:none}.logo{font-size:19px}.login{padding:7px 10px}.hero{padding:46px 0 38px}.hero p{font-size:13px}.searchbox button{padding:0 15px}.notice{align-items:flex-start;padding:13px}.notice a{font-size:10px}.layout{gap:18px}main{padding-top:25px}.section-head{align-items:flex-start}.section-head h2{font-size:22px}.write{padding:9px 11px;font-size:11px;white-space:nowrap}.board-tools{padding:11px 10px}.tab{padding:7px 9px}.sort{font-size:10px}.post{padding:16px 14px}.post-title{font-size:14px}.post-desc{font-size:11px}.post-meta{gap:8px;font-size:10px}.post-meta .stats{gap:7px}.sidebar{grid-template-columns:1fr}.footer-inner{display:block}.footer-links{margin-top:12px}}
+</style>
+<style>
+/* ===== Mobile reconstruction (max 480px, 1-column, bottom tab bar) ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{max-width:480px;margin:0 auto;font-size:15px;line-height:1.6;padding-bottom:calc(86px + env(safe-area-inset-bottom));overflow-x:hidden;box-shadow:0 0 40px rgba(89,75,132,.12)}
+.wrap{width:calc(100% - 32px)!important;max-width:448px!important;margin-left:auto!important;margin-right:auto!important}
+img,video{max-width:100%;height:auto}
+h1{font-size:clamp(27px,7.5vw,34px)!important;line-height:1.25!important}
+h2{font-size:22px!important;line-height:1.35!important}
+p{font-size:15px}
+button,input,select,textarea{font-size:16px}
+button{min-height:44px}
+input{min-height:48px}
+/* simplified header: logo + login only */
+.header,.topbar{height:58px!important;position:sticky;top:0;z-index:45;background:#fff}
+.header-inner,.nav{gap:12px!important}
+.header .nav,.navlinks{display:none!important}
+.logo{font-size:21px!important;white-space:nowrap}
+.header-right a,.nav-right a,.nav-right button{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px}
+section{padding-top:36px!important;padding-bottom:36px!important}
+.hero{padding:42px 0 38px!important}
+.search,.searchbox{max-width:100%!important}
+.search input,.searchbox input{min-width:0;flex:1}
+.search button,.searchbox button{min-height:48px;flex:none}
+.search-tags a,.popular a,.popular button{display:inline-flex;align-items:center;min-height:44px}
+/* 1-column stacking */
+.quick-menu,.score-grid,.latest-list,.quick-grid,.faq-layout,.login-layout,.layout,.sidebar{grid-template-columns:1fr!important}
+.genre-list{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+.genre-list a,.genre-list button{min-height:52px;display:flex;align-items:center;justify-content:center}
+.quick-card{min-height:0!important}
+.cover{height:180px!important}
+.promo-box,.contact-box{flex-direction:column!important;align-items:stretch!important;padding:26px 22px!important;gap:18px}
+.promo-box a,.promo-box button,.contact-actions a,.contact-actions button{display:flex;align-items:center;justify-content:center;min-height:50px;width:100%}
+.contact-actions{flex-direction:column}
+.section-head{flex-wrap:wrap;gap:8px!important}
+.footer-inner{flex-direction:column!important;gap:14px!important}
+.footer-links{flex-wrap:wrap;gap:6px 16px!important}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+/* customer center */
+.categories{display:flex!important;overflow-x:auto;gap:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.categories button,.categories a{flex:none;min-height:44px;white-space:nowrap}
+.faq-question{min-height:56px}
+/* login */
+.login-layout{gap:26px!important}
+.intro{text-align:center}
+.intro-tags{justify-content:center}
+.card{width:100%}
+.help-links{flex-wrap:wrap}
+.help-links a{display:inline-flex;align-items:center;min-height:44px}
+.options label,.options a{min-height:44px;display:inline-flex;align-items:center}
+/* community */
+.notice{align-items:flex-start!important;flex-wrap:wrap}
+.board-tools{flex-direction:column!important;align-items:stretch!important}
+.tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.tabs button{flex:none;min-height:44px;white-space:nowrap}
+.post-meta{flex-wrap:wrap;row-gap:4px}
+.write{min-height:48px}
+/* modals above tab bar */
+.modal-bg,.modal-backdrop{z-index:60!important;padding:16px!important}
+.modal,.modal-card{width:100%!important;max-width:448px!important;max-height:calc(100dvh - 40px);overflow-y:auto}
+/* bottom tab bar */
+.mobile-tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid #eeeaf5;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(89,75,132,.08)}
+.mobile-tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:14px;color:#8a89a0;font-size:12px;font-weight:700;text-decoration:none}
+.mobile-tabbar a svg{width:22px;height:22px}
+.mobile-tabbar a.active{color:#7466b8;background:#f0ecff}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+<a class="logo" href="index.html">악보<span>나라</span></a>
+<nav class="navlinks"><a href="#community">커뮤니티</a><a href="#popular">인기글</a><a href="https://www.akbonara.co.kr">악보 구매</a></nav>
+<div class="nav-right"><a class="login" href="login.html">로그인</a></div>
+</div></header>
+<section class="hero"><div class="wrap hero-inner">
+<span class="eyebrow">♪ AKBONARA COMMUNITY</span>
+<h1>음악을 나누고, 함께 이야기해요</h1>
+<p>연주 이야기부터 악보 추천까지, 음악을 좋아하는 사람들의 공간</p>
+<form class="searchbox" id="searchForm"><input id="searchInput" type="search" placeholder="궁금한 이야기나 게시글을 검색해 보세요." aria-label="게시글 검색"><button type="submit">검색하기</button></form>
+<div class="popular"><span>인기 검색어</span><button type="button" data-search="피아노">피아노</button><button type="button" data-search="악보 추천">악보 추천</button><button type="button" data-search="연습">연습</button><button type="button" data-search="공연">공연</button></div>
+</div></section>
+<main class="wrap" id="community">
+<div class="notice"><div class="notice-icon">📢</div><div><strong>악보나라 커뮤니티 이용 안내</strong><p>서로 존중하는 말투로 이야기 나눠요. 악보 파일 및 저작권을 침해하는 자료 공유는 삼가 주세요.</p></div><a href="#" onclick="toast('커뮤니티 이용 안내입니다.');return false">안내 보기 ↗</a></div>
+<div class="layout"><section>
+<div class="section-head"><div><div class="kicker">COMMUNITY BOARD</div><h2>커뮤니티 게시판</h2><p class="sub">음악과 관련된 다양한 이야기를 자유롭게 나눠보세요.</p></div><button class="write" id="openWrite">＋ 글쓰기</button></div>
+<div class="board"><div class="board-tools"><div class="tabs" id="tabs"><button class="tab active" data-category="전체">전체</button><button class="tab" data-category="자유">자유게시판</button><button class="tab" data-category="질문">질문</button><button class="tab" data-category="악보">악보 추천</button><button class="tab" data-category="연주">연주·공연</button></div><select class="sort" id="sort"><option value="latest">최신순</option><option value="popular">인기순</option></select></div>
+<div id="postList">
+<article class="post" data-category="자유" data-keywords="피아노 연습 루틴 하루 음악"><div class="post-top"><span class="badge">자유게시판</span></div><h3 class="post-title">요즘 피아노 연습 루틴 어떻게 하고 계세요?</h3><p class="post-desc">매일 조금씩이라도 꾸준히 연습하고 싶은데 다들 어떤 방식으로 연습하는지 궁금해요!</p><div class="post-meta"><span class="author">음악산책</span><span>2026.12.17</span><span class="stats"><span>조회 128</span><button class="like">♡ 12</button><span>댓글 4</span></span></div></article>
+<article class="post" data-category="질문" data-keywords="악보 추천 초보 피아노 쉬운 곡"><div class="post-top"><span class="badge pink">질문</span></div><h3 class="post-title">피아노 초보가 연주하기 좋은 곡 추천 부탁드려요!</h3><p class="post-desc">너무 어렵지 않으면서 멜로디가 예쁜 곡을 찾고 있어요. 장르 상관없이 추천해 주세요.</p><div class="post-meta"><span class="author">도레미파</span><span>2026.12.16</span><span class="stats"><span>조회 96</span><button class="like">♡ 8</button><span>댓글 6</span></span></div></article>
+<article class="post" data-category="악보" data-keywords="악보 추천 영화 OST 바이올린"><div class="post-top"><span class="badge mint">악보 추천</span></div><h3 class="post-title">영화 OST 악보 추천해요 🎬</h3><p class="post-desc">분위기 있는 영화 음악을 좋아한다면 이런 곡들도 한번 찾아보세요. 여러분의 최애 OST도 알려주세요.</p><div class="post-meta"><span class="author">멜로디수집가</span><span>2026.12.15</span><span class="stats"><span>조회 214</span><button class="like">♡ 21</button><span>댓글 9</span></span></div></article>
+<article class="post" data-category="연주" data-keywords="공연 연주회 겨울 발표회"><div class="post-top"><span class="badge yellow">연주·공연</span></div><h3 class="post-title">이번 겨울에 다녀온 작은 연주회 후기</h3><p class="post-desc">오랜만에 라이브 연주를 듣고 왔어요. 현장에서 듣는 악기 소리는 역시 다르네요.</p><div class="post-meta"><span class="author">음표한스푼</span><span>2026.12.14</span><span class="stats"><span>조회 73</span><button class="like">♡ 5</button><span>댓글 2</span></span></div></article>
+<article class="post" data-category="질문" data-keywords="연습 악보 페이지 넘김 태블릿"><div class="post-top"><span class="badge pink">질문</span></div><h3 class="post-title">태블릿으로 악보 보면서 연습하시는 분 계신가요?</h3><p class="post-desc">종이 악보와 전자악보 중 어떤 방식이 편한지 실제 사용 경험이 궁금합니다.</p><div class="post-meta"><span class="author">건반초보</span><span>2026.12.13</span><span class="stats"><span>조회 151</span><button class="like">♡ 14</button><span>댓글 7</span></span></div></article>
+</div><div class="empty" id="empty">게시글이 없습니다.<br>다른 검색어나 카테고리를 선택해 주세요.</div></div>
+</section>
+<aside class="sidebar"><div class="side-card" id="popular"><h3 class="side-title">🔥 이번 주 인기글</h3><ol class="rank-list"><li><span class="rank-num">1</span><div><a href="#">영화 OST 악보 추천해요</a><small>조회 214 · 좋아요 21</small></div></li><li><span class="rank-num">2</span><div><a href="#">태블릿으로 악보 보면서 연습하기</a><small>조회 151 · 좋아요 14</small></div></li><li><span class="rank-num">3</span><div><a href="#">피아노 연습 루틴 공유</a><small>조회 128 · 좋아요 12</small></div></li></ol></div>
+<div class="side-card"><h3 class="side-title">🎼 커뮤니티 메뉴</h3><ol class="rank-list"><li><span class="rank-num">♪</span><div><a href="#community" onclick="setCat('자유')">자유게시판</a><small>일상과 음악 이야기</small></div></li><li><span class="rank-num">?</span><div><a href="#community" onclick="setCat('질문')">질문 게시판</a><small>궁금한 점을 함께 해결해요</small></div></li><li><span class="rank-num">♫</span><div><a href="#community" onclick="setCat('악보')">악보 추천</a><small>좋은 곡과 악보를 나눠요</small></div></li></ol></div>
+<div class="side-banner"><strong>마음에 드는 악보를 찾고 있나요?</strong><p>다양한 악보를 검색하고 나만의 연주곡을 찾아보세요.</p><a href="https://www.akbonara.co.kr">악보 보러 가기 ↗</a></div></aside>
+</div></main>
+<footer><div class="wrap footer-inner"><div><strong>악보나라 커뮤니티</strong><br>본 페이지는 커뮤니티 화면 구성 예시이며, 게시글 저장·회원 로그인 기능은 실제 서비스 연동이 필요합니다.</div><div class="footer-links"><a href="index.html">악보나라 홈</a><a href="#community">커뮤니티</a><a href="customer-center.html">고객센터</a></div></div></footer>
+<div class="modal-backdrop" id="modal"><form class="modal" id="writeForm"><div class="modal-head"><h3>새 게시글 작성</h3><button type="button" class="close" id="closeModal">✕</button></div><div class="field"><label for="category">게시판 선택</label><select id="category"><option value="자유">자유게시판</option><option value="질문">질문</option><option value="악보">악보 추천</option><option value="연주">연주·공연</option></select></div><div class="field"><label for="title">제목</label><input id="title" maxlength="70" required placeholder="제목을 입력해 주세요."></div><div class="field"><label for="content">내용</label><textarea id="content" required placeholder="음악 이야기를 자유롭게 작성해 주세요."></textarea></div><div class="modal-actions"><button type="button" class="cancel" id="cancelWrite">취소</button><button class="primary" type="submit">등록하기</button></div></form></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const list=document.getElementById('postList'), posts=()=>[...list.querySelectorAll('.post')];
+let activeCategory='전체',query='';
+function toast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+function filterPosts(){let count=0;posts().forEach(p=>{const text=(p.innerText+' '+p.dataset.keywords).toLowerCase();const show=(activeCategory==='전체'||p.dataset.category===activeCategory)&&(!query||text.includes(query.toLowerCase()));p.style.display=show?'':'none';if(show)count++});document.getElementById('empty').style.display=count?'none':'block'}
+function setCat(cat){activeCategory=cat;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.category===cat));filterPosts()}
+window.setCat=setCat;
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setCat(b.dataset.category)));
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();query=document.getElementById('searchInput').value.trim();filterPosts()});
+document.querySelectorAll('[data-search]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('searchInput').value=b.dataset.search;query=b.dataset.search;setCat('전체')}));
+document.getElementById('sort').addEventListener('change',e=>{const arr=posts();if(e.target.value==='popular')arr.sort((a,b)=>Number(b.querySelector('.like').textContent.match(/\d+/)?.[0]||0)-Number(a.querySelector('.like').textContent.match(/\d+/)?.[0]||0));else arr.sort((a,b)=>b.dataset.order-a.dataset.order);arr.forEach(p=>list.appendChild(p));filterPosts()});
+document.addEventListener('click',e=>{if(e.target.classList.contains('like')){const b=e.target;const liked=b.classList.toggle('liked');const n=Number(b.textContent.match(/\d+/)[0])+(liked?1:-1);b.textContent=(liked?'♥ ':'♡ ')+n}});
+const modal=document.getElementById('modal');function openModal(){modal.classList.add('show')}function closeModal(){modal.classList.remove('show')}
+document.getElementById('openWrite').addEventListener('click',openModal);document.getElementById('closeModal').addEventListener('click',closeModal);document.getElementById('cancelWrite').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.getElementById('writeForm').addEventListener('submit',e=>{e.preventDefault();const cat=document.getElementById('category').value,title=document.getElementById('title').value.trim(),content=document.getElementById('content').value.trim();const labels={자유:'자유게시판',질문:'질문',악보:'악보 추천',연주:'연주·공연'},colors={자유:'',질문:'pink',악보:'mint',연주:'yellow'};const p=document.createElement('article');p.className='post';p.dataset.category=cat;p.dataset.keywords=(title+' '+content).toLowerCase();const safe=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));p.innerHTML=`<div class="post-top"><span class="badge ${colors[cat]}">${labels[cat]}</span></div><h3 class="post-title">${safe(title)}</h3><p class="post-desc">${safe(content).slice(0,120)}</p><div class="post-meta"><span class="author">나</span><span>방금 전</span><span class="stats"><span>조회 0</span><button class="like">♡ 0</button><span>댓글 0</span></span></div>`;list.prepend(p);document.getElementById('writeForm').reset();closeModal();query='';document.getElementById('searchInput').value='';setCat('전체');toast('게시글이 화면에 등록되었어요. 실제 저장은 서버 연동이 필요해요.')});
+posts().forEach((p,i)=>p.dataset.order=String(i)); 
+</script>
+<nav class="mobile-tabbar" aria-label="모바일 메뉴"><a href="index.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>홈</span></a><a href="community.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg><span>커뮤니티</span></a><a href="customer-center.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg><span>고객센터</span></a><a href="login.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>로그인</span></a></nav>
+</body></html>

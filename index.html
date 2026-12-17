@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>악보나라 | 메인</title>
+<style>
+:root{
+ --ink:#39394d;--muted:#858397;--line:#eeeaf5;--bg:#fbfaff;--white:#fff;
+ --lav:#ece7ff;--lav2:#8b7bd2;--pink:#ffe8f0;--pink2:#d987a8;
+ --mint:#e2f6ed;--mint2:#65aa91;--yellow:#fff3d5;--blue:#e8f1ff;
+ --shadow:0 12px 34px rgba(89,75,132,.075)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR",Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.header{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px;color:#39394d;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:27px;font-size:14px;font-weight:700;color:#66657b}
+.nav a:hover{color:var(--lav2)}
+.header-right{display:flex;align-items:center;gap:9px;font-size:12px;color:#77768a;white-space:nowrap}
+.header-right a{padding:8px 11px;border:1px solid var(--line);border-radius:20px}
+.header-right .join{background:#8878d4;color:#fff;border-color:#8878d4}
+.hero{padding:62px 0 50px;background:linear-gradient(120deg,#f0ecff 0%,#fff0f5 55%,#eaf8f1 100%);position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#fff;opacity:.45}
+.hero:before{width:270px;height:270px;right:-75px;top:-135px}
+.hero:after{width:180px;height:180px;left:-75px;bottom:-105px;background:#fff2ce}
+.hero-inner{position:relative;z-index:1;text-align:center}
+.hero-label{display:inline-block;border:1px solid #fff;background:#ffffffa8;color:#8979c6;border-radius:30px;padding:6px 14px;font-size:11px;font-weight:850;letter-spacing:1.8px}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.22;letter-spacing:-2px;margin:18px 0 10px}
+.hero p{font-size:15px;color:#77768d;margin:0}
+.search{display:flex;max-width:690px;margin:28px auto 0;padding:8px;background:#fff;border:1px solid #eeeaf7;border-radius:17px;box-shadow:0 12px 35px rgba(104,91,151,.13)}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:12px 15px;background:transparent;color:var(--ink);font-size:14px}
+.search button{border:0;border-radius:12px;background:#8878d4;color:#fff;padding:0 25px;font-size:13px;font-weight:800}
+.search button:hover{background:#7666c3}
+.search-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px;color:#858397;font-size:12px}
+.search-tags button{border:1px solid #e9e4f5;background:#ffffffa8;color:#77718f;border-radius:20px;padding:5px 11px}
+.quick-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px;text-align:left}
+.quick-menu a{display:flex;align-items:center;gap:13px;background:#ffffffd9;border:1px solid #fff;border-radius:15px;padding:15px 17px;box-shadow:0 7px 20px rgba(89,75,132,.05);transition:.2s}
+.quick-menu a:hover{transform:translateY(-3px)}
+.quick-icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;flex:none}
+.quick-menu a:nth-child(1) .quick-icon{background:var(--lav)}
+.quick-menu a:nth-child(2) .quick-icon{background:var(--pink)}
+.quick-menu a:nth-child(3) .quick-icon{background:var(--mint)}
+.quick-menu a:nth-child(4) .quick-icon{background:var(--yellow)}
+.quick-menu strong{font-size:13px;display:block}
+.quick-menu small{font-size:10px;color:#89879a;display:block;margin-top:2px}
+section{padding:58px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:23px}
+.kicker{font-size:11px;letter-spacing:1.7px;color:#9b8bd2;font-weight:850}
+h2{font-size:25px;letter-spacing:-1px;margin:5px 0 0}
+.sub{font-size:13px;color:var(--muted);margin:6px 0 0}
+.more{font-size:12px;font-weight:800;color:#8777ca}
+.genre-list{display:grid;grid-template-columns:repeat(7,1fr);gap:11px}
+.genre{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px 8px;text-align:center;transition:.2s}
+.genre:hover,.genre.active{background:#f0edff;border-color:#ded6fa}
+.genre .gicon{font-size:24px;display:block;margin-bottom:7px}
+.genre strong{font-size:12px}
+.genre small{display:block;font-size:10px;color:#9290a0;margin-top:2px}
+.featured{background:#fff}
+.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.score-card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s}
+.score-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.cover{height:150px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.cover:before,.cover:after{content:"";position:absolute;border-radius:50%;background:#ffffff70}
+.cover:before{width:125px;height:125px;right:-20px;top:-45px}
+.cover:after{width:85px;height:85px;left:-18px;bottom:-35px}
+.cover .music{position:relative;z-index:1;font-size:54px;color:#7165a7;opacity:.75}
+.cover.lav{background:#eee9ff}.cover.pink{background:#ffeaf1}.cover.mint{background:#e4f6ed}.cover.yellow{background:#fff3d8}.cover.blue{background:#e8f1ff}.cover.peach{background:#ffede4}
+.cover-label{position:absolute;left:12px;top:12px;z-index:2;background:#ffffffc9;border-radius:20px;padding:4px 8px;font-size:9px;color:#77718f;font-weight:800}
+.score-info{padding:14px 15px 15px}
+.score-type{font-size:10px;color:#9a8bc8;font-weight:800}
+.score-info h3{font-size:14px;margin:5px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.artist{font-size:11px;color:#89879a}
+.score-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:13px;padding-top:11px;border-top:1px solid #f1eef6}
+.price{font-size:13px;font-weight:850}
+.sample{font-size:9px;color:#a18fca;background:#f2efff;border-radius:5px;padding:3px 6px}
+.score-actions{display:flex;gap:7px;margin-top:10px}
+.score-actions button{flex:1;border:1px solid #e9e5f2;background:#fff;border-radius:8px;padding:7px 5px;font-size:10px;color:#77718f}
+.score-actions button.buy{background:#8b7bd2;border-color:#8b7bd2;color:#fff}
+.score-actions button:hover{filter:brightness(.97)}
+.promo{padding-top:5px}
+.promo-box{border-radius:22px;background:linear-gradient(105deg,#eae5ff,#ffedf3 58%,#e5f7ef);padding:30px 35px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.promo-box h2{font-size:23px}.promo-box p{margin:7px 0 0;color:#77768d;font-size:13px}
+.promo-mark{font-size:44px}
+.latest{background:#fff}
+.latest-list{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.latest-item{display:flex;align-items:center;gap:13px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+.latest-thumb{width:58px;height:58px;border-radius:11px;display:grid;place-items:center;font-size:25px;flex:none}
+.latest-item strong{display:block;font-size:13px}
+.latest-item small{font-size:10px;color:#9290a0}
+.latest-item .new{margin-left:auto;color:#d987a8;font-size:10px;font-weight:900}
+footer{background:#fff;border-top:1px solid var(--line);padding:28px 0 35px;color:#9290a0;font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-links{display:flex;gap:18px}
+.modal-bg{display:none;position:fixed;inset:0;background:#27243c70;z-index:30;align-items:center;justify-content:center;padding:20px}
+.modal-bg.show{display:flex}
+.modal{width:min(420px,100%);background:#fff;border-radius:19px;padding:25px;box-shadow:0 20px 70px #27243c30}
+.modal h3{margin:0 0 9px;font-size:19px}
+.modal p{font-size:13px;color:#77768d;line-height:1.7}
+.modal-close{float:right;border:0;background:#f2effa;border-radius:50%;width:30px;height:30px;color:#77718f}
+.modal button.action{border:0;background:#8878d4;color:#fff;padding:10px 15px;border-radius:9px;font-weight:750;font-size:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,15px);background:#45435a;color:white;padding:10px 16px;border-radius:25px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;z-index:40}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.nav{gap:14px}.nav a:nth-child(4){display:none}.quick-menu{grid-template-columns:repeat(2,1fr)}.genre-list{grid-template-columns:repeat(4,1fr)}.score-grid{grid-template-columns:repeat(2,1fr)}.latest-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:570px){.wrap{width:min(100% - 28px,1160px)}.header{height:62px}.logo{font-size:21px}.nav{display:none}.header-right{font-size:11px}.hero{padding:48px 0 38px}.hero h1{font-size:33px}.hero p{font-size:13px}.search{margin-top:22px}.search button{padding:0 15px}.quick-menu{gap:8px}.quick-menu a{padding:12px 10px;gap:8px}.quick-icon{width:34px;height:34px;font-size:17px}.quick-menu strong{font-size:11px}.quick-menu small{font-size:9px}.genre-list{grid-template-columns:repeat(4,1fr);gap:8px}.genre{padding:13px 4px}.genre .gicon{font-size:21px}.genre strong{font-size:10px}section{padding:45px 0}.section-head{align-items:flex-start}.section-head h2{font-size:22px}.score-grid{gap:9px}.cover{height:115px}.cover .music{font-size:43px}.score-info{padding:11px}.score-info h3{font-size:12px}.score-bottom{margin-top:9px}.score-actions button{font-size:9px}.latest-list{grid-template-columns:1fr}.promo-box{padding:24px 20px}.promo-box h2{font-size:19px}.promo-mark{font-size:34px}}
+</style>
+<style>
+/* ===== Mobile reconstruction (max 480px, 1-column, bottom tab bar) ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{max-width:480px;margin:0 auto;font-size:15px;line-height:1.6;padding-bottom:calc(86px + env(safe-area-inset-bottom));overflow-x:hidden;box-shadow:0 0 40px rgba(89,75,132,.12)}
+.wrap{width:calc(100% - 32px)!important;max-width:448px!important;margin-left:auto!important;margin-right:auto!important}
+img,video{max-width:100%;height:auto}
+h1{font-size:clamp(27px,7.5vw,34px)!important;line-height:1.25!important}
+h2{font-size:22px!important;line-height:1.35!important}
+p{font-size:15px}
+button,input,select,textarea{font-size:16px}
+button{min-height:44px}
+input{min-height:48px}
+/* simplified header: logo + login only */
+.header,.topbar{height:58px!important;position:sticky;top:0;z-index:45;background:#fff}
+.header-inner,.nav{gap:12px!important}
+.header .nav,.navlinks{display:none!important}
+.logo{font-size:21px!important;white-space:nowrap}
+.header-right a,.nav-right a,.nav-right button{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px}
+section{padding-top:36px!important;padding-bottom:36px!important}
+.hero{padding:42px 0 38px!important}
+.search,.searchbox{max-width:100%!important}
+.search input,.searchbox input{min-width:0;flex:1}
+.search button,.searchbox button{min-height:48px;flex:none}
+.search-tags a,.popular a,.popular button{display:inline-flex;align-items:center;min-height:44px}
+/* 1-column stacking */
+.quick-menu,.score-grid,.latest-list,.quick-grid,.faq-layout,.login-layout,.layout,.sidebar{grid-template-columns:1fr!important}
+.genre-list{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+.genre-list a,.genre-list button{min-height:52px;display:flex;align-items:center;justify-content:center}
+.quick-card{min-height:0!important}
+.cover{height:180px!important}
+.promo-box,.contact-box{flex-direction:column!important;align-items:stretch!important;padding:26px 22px!important;gap:18px}
+.promo-box a,.promo-box button,.contact-actions a,.contact-actions button{display:flex;align-items:center;justify-content:center;min-height:50px;width:100%}
+.contact-actions{flex-direction:column}
+.section-head{flex-wrap:wrap;gap:8px!important}
+.footer-inner{flex-direction:column!important;gap:14px!important}
+.footer-links{flex-wrap:wrap;gap:6px 16px!important}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+/* customer center */
+.categories{display:flex!important;overflow-x:auto;gap:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.categories button,.categories a{flex:none;min-height:44px;white-space:nowrap}
+.faq-question{min-height:56px}
+/* login */
+.login-layout{gap:26px!important}
+.intro{text-align:center}
+.intro-tags{justify-content:center}
+.card{width:100%}
+.help-links{flex-wrap:wrap}
+.help-links a{display:inline-flex;align-items:center;min-height:44px}
+.options label,.options a{min-height:44px;display:inline-flex;align-items:center}
+/* community */
+.notice{align-items:flex-start!important;flex-wrap:wrap}
+.board-tools{flex-direction:column!important;align-items:stretch!important}
+.tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.tabs button{flex:none;min-height:44px;white-space:nowrap}
+.post-meta{flex-wrap:wrap;row-gap:4px}
+.write{min-height:48px}
+/* modals above tab bar */
+.modal-bg,.modal-backdrop{z-index:60!important;padding:16px!important}
+.modal,.modal-card{width:100%!important;max-width:448px!important;max-height:calc(100dvh - 40px);overflow-y:auto}
+/* bottom tab bar */
+.mobile-tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid #eeeaf5;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(89,75,132,.08)}
+.mobile-tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:14px;color:#8a89a0;font-size:12px;font-weight:700;text-decoration:none}
+.mobile-tabbar a svg{width:22px;height:22px}
+.mobile-tabbar a.active{color:#7466b8;background:#f0ecff}
+</style>
+</head>
+<body>
+<header class="header">
+ <div class="wrap header-inner">
+  <!-- 악보나라 로고는 별도 심볼이나 색상 변형 없이 원문 워드마크 그대로 표기 -->
+  <a class="logo" href="index.html" aria-label="악보나라 홈">악보나라</a>
+  <nav class="nav">
+   <a href="#genres">악보 찾기</a><a href="#popular">인기 악보</a><a href="#latest">최신 악보</a><a href="https://www.akbonara.co.kr/board/order" target="_blank" rel="noopener">악보 주문제작</a><a href="community.html">커뮤니티</a><a href="customer-center.html">고객센터</a>
+  </nav>
+  <div class="header-right"><a href="login.html">로그인</a><a href="#" class="join" data-demo="회원가입">회원가입</a></div>
+ </div>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="wrap hero-inner">
+   <span class="hero-label">SHEET MUSIC · AKBONARA</span>
+   <h1>오늘 연주하고 싶은 곡,<br>악보나라에서 찾아보세요.</h1>
+   <p>다양한 장르의 악보를 검색하고 원하는 곡을 만나보세요.</p>
+   <form class="search" id="searchForm">
+    <input id="searchInput" type="search" placeholder="곡명, 가수명, 작곡가를 검색해 보세요." aria-label="악보 검색">
+    <button type="submit">악보 검색</button>
+   </form>
+   <div class="search-tags"><span>인기 검색</span><button type="button" data-query="피아노">피아노</button><button type="button" data-query="OST">OST</button><button type="button" data-query="가요">가요</button><button type="button" data-query="동요">동요</button></div>
+   <div class="quick-menu">
+    <a href="#popular"><span class="quick-icon">🌟</span><span><strong>인기 악보</strong><small>많이 찾는 악보 모아보기</small></span></a>
+    <a href="#latest"><span class="quick-icon">🎵</span><span><strong>최신 악보</strong><small>새롭게 등록된 악보</small></span></a>
+    <a href="https://www.akbonara.co.kr/board/order" target="_blank" rel="noopener"><span class="quick-icon">✏️</span><span><strong>악보 주문제작</strong><small>원하는 곡 제작 신청</small></span></a>
+    <a href="https://www.akbonara.co.kr/board/mrorder" target="_blank" rel="noopener"><span class="quick-icon">🎧</span><span><strong>MR 주문제작</strong><small>반주 음원 제작 신청</small></span></a>
+   </div>
+  </div>
+ </section>
+
+ <section id="genres">
+  <div class="wrap">
+   <div class="section-head"><div><div class="kicker">FIND YOUR MUSIC</div><h2>장르별 악보 찾기</h2><p class="sub">원하는 분위기와 장르를 선택해 보세요.</p></div></div>
+   <div class="genre-list">
+    <button class="genre" data-genre="전체"><span class="gicon">🎼</span><strong>전체 악보</strong><small>모두 보기</small></button>
+    <button class="genre" data-genre="가요"><span class="gicon">🎤</span><strong>가요</strong><small>국내 음악</small></button>
+    <button class="genre" data-genre="팝"><span class="gicon">🎧</span><strong>POP</strong><small>해외 음악</small></button>
+    <button class="genre" data-genre="OST"><span class="gicon">🎬</span><strong>OST</strong><small>영화·드라마</small></button>
+    <button class="genre" data-genre="클래식"><span class="gicon">🎻</span><strong>클래식</strong><small>명곡 모음</small></button>
+    <button class="genre" data-genre="동요"><span class="gicon">🧸</span><strong>동요</strong><small>어린이 음악</small></button>
+    <button class="genre" data-genre="CCM"><span class="gicon">🕊️</span><strong>CCM</strong><small>찬양 음악</small></button>
+   </div>
+  </div>
+ </section>
+
+ <section class="featured" id="popular">
+  <div class="wrap">
+   <div class="section-head"><div><div class="kicker">POPULAR SHEET MUSIC</div><h2>인기 악보</h2><p class="sub">많이 찾는 악보를 한눈에 확인해 보세요.</p></div><a class="more" href="https://www.akbonara.co.kr" target="_blank" rel="noopener">전체 악보 보기 ↗</a></div>
+   <div class="score-grid" id="scoreGrid">
+    <article class="score-card" data-category="OST" data-title="별빛 아래 피아노 OST 샘플">
+     <div class="cover lav"><span class="cover-label">BEST</span><span class="music">♫</span></div><div class="score-info"><span class="score-type">OST · 피아노</span><h3>별빛 아래 피아노</h3><div class="artist">감성 피아노 악보 예시</div><div class="score-bottom"><span class="price">개별 악보</span><span class="sample">샘플 콘텐츠</span></div><div class="score-actions"><button class="detail">상세 보기</button><button class="buy">구매 안내</button></div></div>
+    </article>
+    <article class="score-card" data-category="가요" data-title="봄날의 멜로디 가요 샘플">
+     <div class="cover pink"><span class="cover-label">POPULAR</span><span class="music">♪</span></div><div class="score-info"><span class="score-type">가요 · 피아노</span><h3>봄날의 멜로디</h3><div class="artist">발라드 악보 예시</div><div class="score-bottom"><span class="price">개별 악보</span><span class="sample">샘플 콘텐츠</span></div><div class="score-actions"><button class="detail">상세 보기</button><button class="buy">구매 안내</button></div></div>
+    </article>
+    <article class="score-card" data-category="클래식" data-title="작은 왈츠 클래식 샘플">
+     <div class="cover mint"><span class="cover-label">PICK</span><span class="music">♬</span></div><div class="score-info"><span class="score-type">클래식 · 피아노</span><h3>작은 왈츠</h3><div class="artist">클래식 악보 예시</div><div class="score-bottom"><span class="price">개별 악보</span><span class="sample">샘플 콘텐츠</span></div><div class="score-actions"><button class="detail">상세 보기</button><button class="buy">구매 안내</button></div></div>
+    </article>
+    <article class="score-card" data-category="동요" data-title="구름 위 산책 동요 샘플">
+     <div class="cover yellow"><span class="cover-label">KIDS</span><span class="music">♩</span></div><div class="score-info"><span class="score-type">동요 · 피아노</span><h3>구름 위 산책</h3><div class="artist">어린이 음악 악보 예시</div><div class="score-bottom"><span class="price">개별 악보</span><span class="sample">샘플 콘텐츠</span></div><div class="score-actions"><button class="detail">상세 보기</button><button class="buy">구매 안내</button></div></div>
+    </article>
+   </div>
+   <p id="empty" style="display:none;text-align:center;color:#88849b;font-size:13px;padding:25px">해당하는 악보가 없습니다. 다른 검색어나 장르를 선택해 주세요.</p>
+  </div>
+ </section>
+
+ <section class="promo">
+  <div class="wrap">
+   <div class="promo-box"><div><div class="kicker">CUSTOM ORDER</div><h2>찾는 악보가 없으신가요?</h2><p>원하는 곡이 없다면 악보 주문제작을 신청해 보세요.</p><a class="more" href="https://www.akbonara.co.kr/board/order" target="_blank" rel="noopener">악보 제작 신청하기 ↗</a></div><div class="promo-mark">🎼</div></div>
+  </div>
+ </section>
+
+ <section class="latest" id="latest">
+  <div class="wrap">
+   <div class="section-head"><div><div class="kicker">NEW ARRIVALS</div><h2>최신 악보</h2><p class="sub">새로운 악보 소식을 확인해 보세요.</p></div><a class="more" href="https://www.akbonara.co.kr" target="_blank" rel="noopener">더 보기 ↗</a></div>
+   <div class="latest-list">
+    <a class="latest-item" href="https://www.akbonara.co.kr" target="_blank" rel="noopener"><span class="latest-thumb" style="background:#eee9ff">🎹</span><span><strong>새로운 피아노 악보</strong><small>신규 등록 악보 영역</small></span><span class="new">NEW</span></a>
+    <a class="latest-item" href="https://www.akbonara.co.kr" target="_blank" rel="noopener"><span class="latest-thumb" style="background:#ffeaf1">🎤</span><span><strong>새로운 가요 악보</strong><small>신규 등록 악보 영역</small></span><span class="new">NEW</span></a>
+    <a class="latest-item" href="https://www.akbonara.co.kr" target="_blank" rel="noopener"><span class="latest-thumb" style="background:#e4f6ed">🎬</span><span><strong>새로운 OST 악보</strong><small>신규 등록 악보 영역</small></span><span class="new">NEW</span></a>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap footer-inner">
+  <div><strong>악보나라</strong><br>악보 검색부터 주문제작까지, 음악을 위한 공간</div>
+  <div class="footer-links"><a href="community.html">커뮤니티</a><a href="customer-center.html">고객센터</a><a href="https://www.akbonara.co.kr/board/inquiry" target="_blank" rel="noopener">1:1 문의</a><a href="https://www.akbonara.co.kr/board/transpose" target="_blank" rel="noopener">조옮김 신청</a></div>
+ </div>
+</footer>
+
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal"><button class="modal-close" id="modalClose" aria-label="닫기">×</button><h3 id="modalTitle">악보 안내</h3><p id="modalText"></p><button class="action" id="modalOk">확인</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const cards=[...document.querySelectorAll('.score-card')];
+const input=document.getElementById('searchInput');
+const empty=document.getElementById('empty');
+let chosenGenre='전체',query='';
+function applyFilter(){
+ let count=0;
+ cards.forEach(card=>{
+  const matchGenre=chosenGenre==='전체'||card.dataset.category===chosenGenre;
+  const matchQuery=!query||(card.dataset.title+' '+card.dataset.category+' '+card.innerText).toLowerCase().includes(query.toLowerCase());
+  const show=matchGenre&&matchQuery;card.style.display=show?'':'none';if(show)count++;
+ });
+ empty.style.display=count?'none':'block';
+}
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();query=input.value.trim();applyFilter();document.getElementById('popular').scrollIntoView({behavior:'smooth'});});
+document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.query;query=b.dataset.query;chosenGenre='전체';document.querySelectorAll('.genre').forEach(x=>x.classList.remove('active'));applyFilter();document.getElementById('popular').scrollIntoView({behavior:'smooth'});}));
+document.querySelectorAll('.genre').forEach(b=>b.addEventListener('click',()=>{chosenGenre=b.dataset.genre;document.querySelectorAll('.genre').forEach(x=>x.classList.toggle('active',x===b));query='';input.value='';applyFilter();document.getElementById('popular').scrollIntoView({behavior:'smooth'});}));
+const modalBg=document.getElementById('modalBg');
+function showModal(title,text){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;modalBg.classList.add('show');}
+document.querySelectorAll('.detail').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.score-card');showModal(card.querySelector('h3').textContent,'현재 화면은 메인페이지 디자인 확인을 위한 샘플 악보 카드입니다. 실제 악보명, 미리보기, 가격 및 상세 페이지 주소를 연결하면 정식 상품으로 사용할 수 있습니다.');}));
+document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',()=>showModal('구매 안내','이 시안에는 실제 상품 구매 기능이 연결되어 있지 않습니다. 실제 악보 상품 상세 페이지와 결제 시스템을 연결해 주세요.')));
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showModal(b.dataset.demo,'로그인 및 회원가입 화면은 실제 회원 시스템 연결이 필요합니다.');}));
+document.getElementById('modalClose').addEventListener('click',()=>modalBg.classList.remove('show'));
+document.getElementById('modalOk').addEventListener('click',()=>modalBg.classList.remove('show'));
+modalBg.addEventListener('click',e=>{if(e.target===modalBg)modalBg.classList.remove('show')});
+</script>
+<nav class="mobile-tabbar" aria-label="모바일 메뉴"><a href="index.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>홈</span></a><a href="community.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg><span>커뮤니티</span></a><a href="customer-center.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg><span>고객센터</span></a><a href="login.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>로그인</span></a></nav>
+</body>
+</html>
